@@ -18,7 +18,7 @@
                 </a>
                 <h2><a href="{% url 'temporada_detail' temporada.pk %}">Temporada {{ temporada.numero }}</a></h2>
                 <p class="etiqueta">{{ temporada.anio }}</p>
-                <p class="etiqueta">Personajes: {{ temporada.personajes.all|length }}</p>
+                <p class="etiqueta">Personajes: {{ temporada.personajes.count }}</p>
             </article>
         {% endfor %}
         </div>

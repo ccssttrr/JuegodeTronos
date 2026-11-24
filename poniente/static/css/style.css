@@ -243,6 +243,7 @@ a.etiqueta:hover {
 /* ---------- Tabla ---------- */
 table {
     width: 100%;
+    border-collapse: collapse;
     background-color: #ffffff;
 }
 
@@ -266,7 +267,6 @@ tr:hover td {
     border-radius: 6px;
 }
 
-/* ---------- Pie ---------- */
 /* ---------- Pie (Flexbox) ---------- */
 footer {
     margin-top: 30px;
@@ -346,7 +346,8 @@ footer a:hover {
     .ficha {
         flex-direction: row;
     }
-     .pie {
+
+    .pie {
         flex-direction: row;
         justify-content: space-between;
     }
@@ -368,7 +369,7 @@ footer a:hover {
         max-width: 1100px;
         margin: 0 auto;
     }
-    
+
     .pie {
         max-width: 1100px;
         margin: 0 auto;

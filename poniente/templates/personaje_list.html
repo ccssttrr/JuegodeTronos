@@ -9,6 +9,7 @@
         <p>Hay {{ num_personajes }} personajes repartidos entre las grandes casas de Poniente.</p>
 
         {% for casa in casas %}
+        {% if casa.personajes.exists %}
         <section class="grupo-casa">
             <h2><a href="{% url 'casa_detail' casa.pk %}">Casa {{ casa.nombre }}</a></h2>
             <div class="tarjetas">
@@ -23,11 +24,12 @@
                     </a>
                     <h3><a href="{% url 'personaje_detail' personaje.pk %}">{{ personaje.nombre }}</a></h3>
                     <p>{{ personaje.descripcion|truncatewords:20 }}</p>
-                    <p class="etiqueta">Temporadas: {{ personaje.temporadas.all|length }}</p>
+                    <p class="etiqueta">Temporadas: {{ personaje.temporadas.count }}</p>
                 </article>
             {% endfor %}
             </div>
         </section>
+        {% endif %}
         {% endfor %}
     {% else %}
         <p>Todavía no hay personajes.</p>

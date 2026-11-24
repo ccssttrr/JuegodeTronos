@@ -32,7 +32,7 @@
                     {% endif %}
                 </a>
                 <h3><a href="{% url 'personaje_detail' personaje.pk %}">{{ personaje.nombre }}</a></h3>
-                <p class="etiqueta">Casa {{ personaje.casa.nombre }}</p>
+                <p class="etiqueta"><a href="{% url 'casa_detail' personaje.casa.pk %}">Casa {{ personaje.casa.nombre }}</a></p>
             </article>
         {% endfor %}
         </div>
