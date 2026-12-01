@@ -23,15 +23,17 @@ class Temporada(models.Model):
     imagen = models.ImageField(upload_to="imgs/temporadas/", null=True, blank=True)
     valoracion = models.IntegerField(null=True, blank=True)
 
+    class Meta:
+        ordering = ["numero"]
+
+
+    def __str__(temporada):
+        return f"Temporada {temporada.numero}"
+
     def estrellas(temporada):
         if temporada.valoracion is None:
             return "Sin valorar"
         return "★" * temporada.valoracion + "☆" * (5 - temporada.valoracion)
-    class Meta:
-        ordering = ["numero"]
-
-    def __str__(temporada):
-        return f"Temporada {temporada.numero}"
 
 
 class Personaje(models.Model):
