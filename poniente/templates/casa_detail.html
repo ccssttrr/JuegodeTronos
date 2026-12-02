@@ -41,7 +41,7 @@
                     {% endif %}
                 </td>
                 <td><a href="{% url 'personaje_detail' personaje.pk %}">{{ personaje.nombre }}</a></td>
-                <td>{{ personaje.temporadas.count }}</td>
+                <td>{{ personaje.num_temporadas }}</td>
             </tr>
             {% endfor %}
             </tbody>

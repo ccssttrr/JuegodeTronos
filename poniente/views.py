@@ -1,19 +1,22 @@
+from django.db.models import Count, Q
 from django.shortcuts import get_object_or_404, render
 
+from .forms import FiltroPersonajesForm
 from .models import Casa, Personaje, Temporada
 
 
 def index(request):
-    personajes = []
-    for casa in Casa.objects.all():
-        personaje = casa.personajes.first()
-        if personaje:
-            personajes.append(personaje)
+    # prefetch_related trae todos los personajes en UNA consulta extra,
+    # en vez de una consulta por cada casa.
+    casas = Casa.objects.prefetch_related("personajes")
+    personajes = [casa.personajes.all()[0] for casa in casas if casa.personajes.all()]
     return render(request, "index.html", {"personajes": personajes})
 
 
 def lista_temporadas(request):
-    temporadas = Temporada.objects.all()
+    # annotate calcula el número de personajes en la misma consulta
+    # (en la plantilla se usa temporada.num_personajes en vez de .count)
+    temporadas = Temporada.objects.annotate(num_personajes=Count("personajes"))
     return render(request, "temporada_list.html", {"temporadas": temporadas})
 
 
@@ -27,11 +30,30 @@ def detalle_temporada(request, pk):
 
 
 def lista_personajes(request):
-    casas = Casa.objects.all()
-    num_personajes = Personaje.objects.count()
+    form = FiltroPersonajesForm(request.GET or None)
+    personajes = (
+        Personaje.objects.select_related("casa")
+        .annotate(num_temporadas=Count("temporadas", distinct=True))
+        # ordenados por casa para poder agruparlos con {% regroup %}
+        .order_by("casa__nombre", "casa", "nombre")
+    )
+
+    filtrando = False
+    if form.is_valid():
+        casa = form.cleaned_data["casa"]
+        temporada = form.cleaned_data["temporada"]
+        if casa:
+            personajes = personajes.filter(casa=casa)
+        if temporada:
+            personajes = personajes.filter(temporadas=temporada)
+        filtrando = bool(casa or temporada)
+
+    personajes = list(personajes)
     return render(request, "personaje_list.html", {
-        "casas": casas,
-        "num_personajes": num_personajes,
+        "form": form,
+        "personajes": personajes,
+        "num_personajes": len(personajes),
+        "filtrando": filtrando,
     })
 
 
@@ -47,14 +69,40 @@ def detalle_personaje(request, pk):
 
 
 def lista_casas(request):
-    casas = Casa.objects.all()
+    casas = Casa.objects.annotate(num_personajes=Count("personajes"))
     return render(request, "casa_list.html", {"casas": casas})
 
 
 def detalle_casa(request, pk):
     casa = get_object_or_404(Casa, pk=pk)
-    personajes = casa.personajes.all()
+    personajes = casa.personajes.annotate(num_temporadas=Count("temporadas"))
     return render(request, "casa_detail.html", {
         "casa": casa,
         "personajes": personajes,
+    })
+
+
+def buscar(request):
+    q = request.GET.get("q", "").strip()
+    personajes, casas, temporadas = [], [], []
+
+    if q:
+        personajes = Personaje.objects.select_related("casa").filter(
+            Q(nombre__icontains=q) | Q(descripcion__icontains=q)
+        )
+        casas = Casa.objects.filter(
+            Q(nombre__icontains=q) | Q(lema__icontains=q) | Q(sede__icontains=q)
+        )
+        filtro_temporadas = Q(resumen__icontains=q)
+        if q.isdigit():
+            # si buscan "3" también sale la temporada 3
+            filtro_temporadas |= Q(numero=int(q))
+        temporadas = Temporada.objects.filter(filtro_temporadas)
+
+    return render(request, "buscar.html", {
+        "q": q,
+        "personajes": personajes,
+        "casas": casas,
+        "temporadas": temporadas,
+        "total": len(personajes) + len(casas) + len(temporadas),
     })

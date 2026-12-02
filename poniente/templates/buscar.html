@@ -1,0 +1,64 @@
+{% extends "seccion.html" %}
+
+{% block title %}Buscar{% if q %}: {{ q }}{% endif %} · Juego de Tronos{% endblock %}
+
+{% block content %}
+<section>
+    <h1>Buscar</h1>
+
+    {% if not q %}
+        <p>Escribe algo en el buscador para encontrar personajes, casas o temporadas.</p>
+    {% elif not total %}
+        <p>No hay resultados para "{{ q }}".</p>
+    {% else %}
+        <p>{{ total }} resultado{{ total|pluralize }} para "{{ q }}".</p>
+
+        {% if personajes %}
+        <h2>Personajes</h2>
+        <div class="tarjetas pequenas">
+        {% for personaje in personajes %}
+            <article class="tarjeta">
+                <a href="{% url 'personaje_detail' personaje.pk %}">
+                    {% if personaje.imagen %}
+                        <img src="{{ personaje.imagen.url }}" alt="Imagen de {{ personaje.nombre }}">
+                    {% else %}
+                        <span class="sin-imagen">{{ personaje.nombre }}</span>
+                    {% endif %}
+                </a>
+                <h3><a href="{% url 'personaje_detail' personaje.pk %}">{{ personaje.nombre }}</a></h3>
+                <p class="etiqueta"><a href="{% url 'casa_detail' personaje.casa.pk %}">Casa {{ personaje.casa.nombre }}</a></p>
+            </article>
+        {% endfor %}
+        </div>
+        {% endif %}
+
+        {% if casas %}
+        <h2>Casas</h2>
+        <div class="tarjetas pequenas">
+        {% for casa in casas %}
+            <article class="tarjeta">
+                <a href="{% url 'casa_detail' casa.pk %}">
+                    {% if casa.imagen %}
+                        <img src="{{ casa.imagen.url }}" alt="Emblema de la casa {{ casa.nombre }}">
+                    {% else %}
+                        <span class="sin-imagen">Casa {{ casa.nombre }}</span>
+                    {% endif %}
+                </a>
+                <h3><a href="{% url 'casa_detail' casa.pk %}">Casa {{ casa.nombre }}</a></h3>
+                <p class="lema">"{{ casa.lema }}"</p>
+            </article>
+        {% endfor %}
+        </div>
+        {% endif %}
+
+        {% if temporadas %}
+        <h2>Temporadas</h2>
+        <div class="etiquetas">
+        {% for temporada in temporadas %}
+            <a class="etiqueta" href="{% url 'temporada_detail' temporada.pk %}">Temporada {{ temporada.numero }} ({{ temporada.anio }})</a>
+        {% endfor %}
+        </div>
+        {% endif %}
+    {% endif %}
+</section>
+{% endblock %}

@@ -401,3 +401,65 @@ footer a:hover {
     white-space: nowrap;
     color: #e0a800;
 }
+
+/* ---------- Buscador de la cabecera ---------- */
+.buscador {
+    display: flex;
+    gap: 6px;
+    margin-top: 10px;
+}
+
+.buscador input {
+    padding: 6px 12px;
+    font-size: 14px;
+    border: 1px solid #7fb3d5;
+    border-radius: 20px;
+}
+
+.buscador button,
+.filtros button {
+    padding: 6px 14px;
+    font-size: 14px;
+    color: #ffffff;
+    background-color: #24405e;
+    border: 1px solid #7fb3d5;
+    border-radius: 20px;
+    cursor: pointer;
+}
+
+.buscador button:hover,
+.filtros button:hover {
+    color: #1f2d3a;
+    background-color: #7fb3d5;
+}
+
+/* ---------- Filtros de personajes ---------- */
+.filtros {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    gap: 12px;
+    margin-bottom: 20px;
+    padding: 12px;
+    background-color: #eaf2f8;
+    border: 1px solid #d3e0ea;
+    border-radius: 10px;
+}
+
+.filtros label {
+    display: block;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+.filtros select {
+    padding: 5px;
+    border: 1px solid #7fb3d5;
+    border-radius: 6px;
+}
+
+@media only screen and (min-width: 600px) {
+    .buscador {
+        margin-top: 0;
+    }
+}

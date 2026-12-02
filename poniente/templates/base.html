@@ -16,6 +16,10 @@
             <a href="{% url 'casa_list' %}">Casas</a>
             <a href="{% url 'temporada_list' %}">Temporadas</a>
         </nav>
+        <form class="buscador" action="{% url 'buscar' %}" method="get" role="search">
+            <input type="search" name="q" value="{{ q|default:'' }}" placeholder="Buscar en Poniente..." aria-label="Buscar">
+            <button type="submit">Buscar</button>
+        </form>
     </header>
 
     <main>

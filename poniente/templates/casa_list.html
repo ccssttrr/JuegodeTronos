@@ -19,7 +19,7 @@
                 <h2><a href="{% url 'casa_detail' casa.pk %}">Casa {{ casa.nombre }}</a></h2>
                 <p class="lema">"{{ casa.lema }}"</p>
                 <p>Sede: {{ casa.sede }}</p>
-                <p class="etiqueta">Personajes: {{ casa.personajes.count }}</p>
+                <p class="etiqueta">Personajes: {{ casa.num_personajes }}</p>
             </article>
         {% endfor %}
         </div>

@@ -11,4 +11,5 @@ urlpatterns = [
     path('personajes/<int:pk>/', views.detalle_personaje, name='personaje_detail'),
     path('casas/', views.lista_casas, name='casa_list'),
     path('casas/<int:pk>/', views.detalle_casa, name='casa_detail'),
+    path('buscar/', views.buscar, name='buscar'),
 ]
