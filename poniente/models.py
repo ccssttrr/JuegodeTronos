@@ -1,3 +1,4 @@
+from django.core.validators import MaxValueValidator, MinValueValidator
 from django.db import models
 
 
@@ -21,7 +22,12 @@ class Temporada(models.Model):
     anio = models.IntegerField()
     resumen = models.TextField()
     imagen = models.ImageField(upload_to="imgs/temporadas/", null=True, blank=True)
-    valoracion = models.IntegerField(null=True, blank=True)
+    # la nota va de 0 a 5 (5 estrellas)
+    valoracion = models.FloatField(
+        null=True,
+        blank=True,
+        validators=[MinValueValidator(0), MaxValueValidator(5)],
+    )
 
     class Meta:
         ordering = ["numero"]
@@ -30,10 +36,8 @@ class Temporada(models.Model):
     def __str__(temporada):
         return f"Temporada {temporada.numero}"
 
-    def estrellas(temporada):
-        if temporada.valoracion is None:
-            return "Sin valorar"
-        return "★" * temporada.valoracion + "☆" * (5 - temporada.valoracion)
+    def porcentaje_estrellas(temporada):
+        return int(temporada.valoracion * 20) #nota maxima es 5 para que sea sobre 100 *20
 
 
 class Personaje(models.Model):

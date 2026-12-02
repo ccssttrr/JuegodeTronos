@@ -19,6 +19,14 @@
                 <h2><a href="{% url 'temporada_detail' temporada.pk %}">Temporada {{ temporada.numero }}</a></h2>
                 <p class="etiqueta">{{ temporada.anio }}</p>
                 <p class="etiqueta">Personajes: {{ temporada.personajes.count }}</p>
+                <p>
+                {% if temporada.valoracion is not None %}
+                    {# Para conseguir que solo salga la mitad de la estrella se ha usado Claude #}
+                    <span class="estrellas">★★★★★<span class="estrellas-relleno" style="width: {{ temporada.porcentaje_estrellas }}%">★★★★★</span></span>
+                {% else %}
+                    Sin valorar
+                {% endif %}
+                </p>
             </article>
         {% endfor %}
         </div>

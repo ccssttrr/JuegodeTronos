@@ -16,7 +16,15 @@
             <h1>Temporada {{ temporada.numero }}</h1>
             <p class="etiqueta">Año de emisión: {{ temporada.anio }}</p>
             <p>{{ temporada.resumen }}</p>
-        </div>
+            <p>
+            {% if temporada.valoracion is not None %}
+                {# Para conseguir que solo salga la mitad de la estrella se ha usado Claude #}
+                <span class="estrellas">★★★★★<span class="estrellas-relleno" style="width: {{temporada.porcentaje_estrellas }}%">★★★★★</span></span>
+            {% else %}
+                Sin valorar
+            {% endif %}
+            </p>
+        </div> 
     </div>
 
     <h2>Personajes que aparecen</h2>
