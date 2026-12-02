@@ -17,12 +17,12 @@
             <p class="etiqueta">Año de emisión: {{ temporada.anio }}</p>
             <p>{{ temporada.resumen }}</p>
             <p>
-            {% if temporada.valoracion is not None %}
-                {# Para conseguir que solo salga la mitad de la estrella se ha usado Claude #}
-                <span class="estrellas">★★★★★<span class="estrellas-relleno" style="width: {{temporada.porcentaje_estrellas }}%">★★★★★</span></span>
-            {% else %}
-                Sin valorar
-            {% endif %}
+        {% if temporada.valoracion is not None %}
+    <span class="estrellas">★★★★★<span class="estrellas-relleno" style="width: {{temporada.porcentaje_estrellas }}%">★★★★★</span></span>
+    {{ temporada.valoracion }} / 5 · {{ valoraciones|length }} valoraciones
+        {% else %}
+    Sin valorar
+        {% endif %}
             </p>
         </div> 
     </div>
@@ -47,6 +47,47 @@
     {% else %}
         <p>No hay personajes en esta temporada.</p>
     {% endif %}
+
+    <h2>Valoraciones</h2>
+
+<form class="formulario" action="{% url 'temporada_detail' temporada.pk %}" method="post">
+    {% csrf_token %}
+    {{ form.non_field_errors }}
+
+    {{ form.nombre.label_tag }}
+    {{ form.nombre }}
+    {{ form.nombre.errors }}
+
+    {{ form.nota.label_tag }}
+    {{ form.nota }}
+    {{ form.nota.errors }}
+
+    {{ form.comentario.label_tag }}
+    {{ form.comentario }}
+    {{ form.comentario.errors }}
+
+    <button type="submit">Valorar</button>
+</form>
+
+{% if valoraciones %}
+    <ul class="opiniones">
+    {% for valoracion in valoraciones %}
+        <li>
+            <strong>{{ valoracion.nombre }}</strong> · {{ valoracion.nota }} / 5
+            <span class="fecha">{{ valoracion.fecha|date:"d/m/Y" }}</span>
+            {% if valoracion.comentario %}
+                <p>{{ valoracion.comentario }}</p>
+            {% endif %}
+        </li>
+    {% endfor %}
+    </ul>
+{% else %}
+    <p>Todavía nadie ha valorado esta temporada. ¡Sé el primero!</p>
+{% endif %}
+
+
+
+
 
     <p><a href="{% url 'temporada_list' %}">Volver a temporadas</a></p>
 </article>

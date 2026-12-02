@@ -1,0 +1,29 @@
+{% extends "seccion.html" %}
+{% load static %}
+
+{% block title %}Registro · Juego de Tronos{% endblock %}
+
+{% block content %}
+<section>
+    <h1>Únete a la Guardia de la Noche</h1>
+    <p>Rellena tus datos para jurar los votos de la Guardia.</p>
+
+    <form id="form-registro" class="formulario" action="{% url 'registro' %}" method="post">
+        {% csrf_token %}
+
+        <label for="nombre">Nombre</label>
+        <input type="text" id="nombre" name="nombre" required>
+
+        <label for="edad">Edad</label>
+        <input type="number" id="edad" name="edad" min="1" max="120" required>
+
+        <label for="email">Email</label>
+        <input type="email" id="email" name="email" required>
+        <p id="error-email" class="error"></p>
+
+        <button type="submit">Enviar</button>
+    </form>
+</section>
+
+<script src="{% static 'js/registro.js' %}"></script>
+{% endblock %}

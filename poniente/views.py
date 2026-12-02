@@ -1,8 +1,9 @@
 from django.db.models import Count, Q
-from django.shortcuts import get_object_or_404, render
+from django.shortcuts import get_object_or_404,redirect, render
 
-from .forms import FiltroPersonajesForm
+from .forms import FiltroPersonajesForm, ValoracionForm
 from .models import Casa, Personaje, Temporada
+
 
 
 def index(request):
@@ -105,4 +106,46 @@ def buscar(request):
         "casas": casas,
         "temporadas": temporadas,
         "total": len(personajes) + len(casas) + len(temporadas),
+    })
+
+
+
+def registro(request):
+    if request.method == "POST":
+        # El formulario se ha enviado: volvemos a la portada
+        return redirect("index")
+    # Si es GET (se entra en la página): se muestra el formulario vacío
+    return render(request, "registro.html")
+
+
+
+def detalle_temporada(request, pk):
+    temporada = get_object_or_404(Temporada, pk=pk)
+
+    if request.method == "POST":
+     
+        form = ValoracionForm(request.POST)
+        if form.is_valid():
+           
+            valoracion = form.save(commit=False)
+            valoracion.temporada = temporada
+            valoracion.save()
+
+         #Batasbestekoa kalkulatzeko
+            notas = [v.nota for v in temporada.valoraciones.all()]
+            temporada.valoracion = round(sum(notas) / len(notas), 1)
+            temporada.save()
+
+         
+            return redirect("temporada_detail", pk=temporada.pk)
+    else:
+        # GET: formulario vacío
+        form = ValoracionForm()
+
+    personajes = temporada.personajes.select_related("casa")
+    return render(request, "temporada_detail.html", {
+        "temporada": temporada,
+        "personajes": personajes,
+        "form": form,
+        "valoraciones": temporada.valoraciones.all(),
     })

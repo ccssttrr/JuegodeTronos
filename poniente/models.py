@@ -35,6 +35,13 @@ class Temporada(models.Model):
 
     def __str__(temporada):
         return f"Temporada {temporada.numero}"
+    def actualizar_media(self):
+        notas = [v.nota for v in self.valoraciones.all()]
+        if notas:
+            self.valoracion = round(sum(notas) / len(notas), 1)
+        else:
+            self.valoracion = None
+        self.save()
 
     def porcentaje_estrellas(temporada):
         return int(temporada.valoracion * 20) #nota maxima es 5 para que sea sobre 100 *20
@@ -55,4 +62,29 @@ class Personaje(models.Model):
     def __str__(self):
         return self.nombre
 
-    
+
+
+class Valoracion(models.Model):
+    # 1:N -> una temporada tiene muchas valoraciones
+    temporada = models.ForeignKey(Temporada, on_delete=models.CASCADE, related_name="valoraciones")
+    nombre = models.CharField(max_length=50)
+    # nota 1tik 5era
+    nota = models.IntegerField(validators=[MinValueValidator(1), MaxValueValidator(5)])
+    # Iruzkina aukeraaskoa izatea
+    comentario = models.TextField(blank=True)
+    # auto_now_add=True data gordetzea
+    fecha = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        ordering = ["-fecha"]   
+
+    def __str__(self):
+        return f"{self.nombre} - {self.temporada} ({self.nota})"
+    def save(self, *args, **kwargs):
+        super().save(*args, **kwargs)
+        self.temporada.actualizar_media()
+
+    def delete(self, *args, **kwargs):
+        temporada = self.temporada
+        super().delete(*args, **kwargs)
+        temporada.actualizar_media()

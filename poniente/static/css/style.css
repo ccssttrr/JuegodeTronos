@@ -463,3 +463,81 @@ footer a:hover {
         margin-top: 0;
     }
 }
+
+/* Registroarentzat, gorria jartzeko @gmail.com ez denenan jartzen
+/* ---------- Formulario de registro ---------- */
+.formulario {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    max-width: 400px;
+}
+
+.formulario label {
+    font-weight: bold;
+}
+
+.formulario input {
+    padding: 8px;
+    border: 1px solid #7fb3d5;
+    border-radius: 6px;
+}
+
+.formulario button {
+    margin-top: 10px;
+    padding: 10px;
+    font-weight: bold;
+    color: #ffffff;
+    background-color: #24405e;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+.formulario button:hover {
+    background-color: #3a5a78;
+}
+
+.error {
+    margin: 0;
+    color: #b00020;
+}
+
+
+/* Balorazioak
+
+/* ---------- Valoraciones de las temporadas ---------- */
+.formulario textarea {
+    padding: 8px;
+    border: 1px solid #7fb3d5;
+    border-radius: 6px;
+}
+
+.formulario .errorlist {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    color: #b00020;
+}
+
+.opiniones {
+    padding: 0;
+    list-style: none;
+}
+
+.opiniones li {
+    margin-top: 12px;
+    padding: 12px;
+    background-color: #eaf2f8;
+    border-left: 4px solid #7fb3d5;
+    border-radius: 6px;
+}
+
+.opiniones p {
+    margin: 6px 0 0;
+}
+
+.fecha {
+    font-size: 14px;
+    color: #5a6b7b;
+}
