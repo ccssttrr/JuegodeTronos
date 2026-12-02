@@ -22,12 +22,7 @@ class Temporada(models.Model):
     anio = models.IntegerField()
     resumen = models.TextField()
     imagen = models.ImageField(upload_to="imgs/temporadas/", null=True, blank=True)
-    # la nota va de 0 a 5 (5 estrellas)
-    valoracion = models.FloatField(
-        null=True,
-        blank=True,
-        validators=[MinValueValidator(0), MaxValueValidator(5)],
-    )
+    
 
     class Meta:
         ordering = ["numero"]
@@ -38,6 +33,18 @@ class Temporada(models.Model):
 
     def porcentaje_estrellas(temporada):
         return int(temporada.valoracion * 20) #nota maxima es 5 para que sea sobre 100 *20
+
+class Valoracion(models.Model):
+    temporada= models.ForeignKey(Temporada, on_delete=models.CASCADE, related_name="valoraciones")
+    # la nota va de 0 a 5 (5 estrellas)
+    estrellas = models.IntegerField(
+        validators=[MinValueValidator(1), MaxValueValidator(5)],
+    )
+
+    
+    def __str__(self):
+        return f"{self.temporada} - {self.estrellas} estrellas"
+
 
 
 class Personaje(models.Model):
