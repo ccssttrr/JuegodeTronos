@@ -1,8 +1,10 @@
 from django.db.models import Count, Q
-from django.shortcuts import get_object_or_404,redirect, render
+from django.http import JsonResponse
+from django.shortcuts import get_object_or_404, redirect, render
+
 
 from .forms import FiltroPersonajesForm, ValoracionForm
-from .models import Casa, Personaje, Temporada
+from .models import Casa, Personaje, Temporada, Valoracion
 
 
 
@@ -21,13 +23,7 @@ def lista_temporadas(request):
     return render(request, "temporada_list.html", {"temporadas": temporadas})
 
 
-def detalle_temporada(request, pk):
-    temporada = get_object_or_404(Temporada, pk=pk)
-    personajes = temporada.personajes.select_related("casa")
-    return render(request, "temporada_detail.html", {
-        "temporada": temporada,
-        "personajes": personajes,
-    })
+
 
 
 def lista_personajes(request):
@@ -129,14 +125,7 @@ def detalle_temporada(request, pk):
            
             valoracion = form.save(commit=False)
             valoracion.temporada = temporada
-            valoracion.save()
-
-         #Batasbestekoa kalkulatzeko
-            notas = [v.nota for v in temporada.valoraciones.all()]
-            temporada.valoracion = round(sum(notas) / len(notas), 1)
-            temporada.save()
-
-         
+            valoracion.save()     
             return redirect("temporada_detail", pk=temporada.pk)
     else:
         # GET: formulario vacío
@@ -149,3 +138,97 @@ def detalle_temporada(request, pk):
         "form": form,
         "valoraciones": temporada.valoraciones.all(),
     })
+    
+    
+
+# ---------------------------------------------------------------------------
+# API para jQuery (E4b - jQuery avanzado)
+# Devuelven JSON en vez de HTML. Las llama $.ajax() desde valoraciones.js
+# ---------------------------------------------------------------------------
+
+def _datos_temporada(pk):
+    """Media y número de valoraciones, para actualizar las estrellas en el cliente."""
+    # Volvemos a leer la temporada para tener la media ya recalculada
+    temporada = get_object_or_404(Temporada, pk=pk)
+    return {
+        "media": temporada.valoracion,
+        "porcentaje": temporada.porcentaje_estrellas(),
+        "total": temporada.valoraciones.count(),
+    }
+
+
+def api_crear_valoracion(request, pk):
+    temporada = get_object_or_404(Temporada, pk=pk)
+
+    if request.method == "POST":
+        form = ValoracionForm(request.POST)
+        if form.is_valid():
+            valoracion = form.save(commit=False)
+            valoracion.temporada = temporada
+            valoracion.save()
+            return JsonResponse({
+                "ok": True,
+                "valoracion": {
+                    "id": valoracion.pk,
+                    "nombre": valoracion.nombre,
+                    "nota": valoracion.nota,
+                    "comentario": valoracion.comentario,
+                    "fecha": valoracion.fecha.strftime("%d/%m/%Y"),
+                },
+                "temporada": _datos_temporada(temporada.pk),
+            })
+        # Formulario con errores: status 400 -> en jQuery salta .fail()
+        return JsonResponse({"ok": False, "errores": form.errors}, status=400)
+
+    # Si no es POST (por ejemplo, abrir la URL en el navegador)
+    return JsonResponse({"ok": False, "error": "Solo se admite POST"}, status=405)
+
+
+def api_borrar_valoracion(request, pk):
+    valoracion = get_object_or_404(Valoracion, pk=pk)
+
+    if request.method == "POST":
+        temporada_pk = valoracion.temporada.pk
+        valoracion.delete()  # delete() del modelo recalcula la media
+        return JsonResponse({"ok": True, "temporada": _datos_temporada(temporada_pk)})
+
+    return JsonResponse({"ok": False, "error": "Solo se admite POST"}, status=405)
+
+
+
+def api_personajes(request):
+    """Devuelve en JSON los personajes filtrados por casa y/o temporada."""
+    form = FiltroPersonajesForm(request.GET or None)
+    personajes = (
+        Personaje.objects.select_related("casa")
+        .annotate(num_temporadas=Count("temporadas", distinct=True))
+        .order_by("casa__nombre", "casa", "nombre")
+    )
+
+    if form.is_valid():
+        casa = form.cleaned_data["casa"]
+        temporada = form.cleaned_data["temporada"]
+        if casa:
+            personajes = personajes.filter(casa=casa)
+        if temporada:
+            personajes = personajes.filter(temporadas=temporada)
+
+    lista = []
+    for personaje in personajes:
+        # Igual que truncatewords:20 de la plantilla
+        palabras = personaje.descripcion.split()
+        descripcion = " ".join(palabras[:20])
+        if len(palabras) > 20:
+            descripcion += " …"
+
+        lista.append({
+            "id": personaje.pk,
+            "nombre": personaje.nombre,
+            "descripcion": descripcion,
+            "imagen": personaje.imagen.url if personaje.imagen else None,
+            "num_temporadas": personaje.num_temporadas,
+            "casa_id": personaje.casa.pk,
+            "casa_nombre": personaje.casa.nombre,
+        })
+
+    return JsonResponse({"personajes": lista})

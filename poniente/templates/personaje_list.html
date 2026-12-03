@@ -1,4 +1,5 @@
 {% extends "seccion.html" %}
+{% load static %}
 
 {% block title %}Personajes · Juego de Tronos{% endblock %}
 
@@ -6,7 +7,9 @@
 <section>
     <h1>Personajes</h1>
 
-    <form class="filtros" method="get" action="{% url 'personaje_list' %}">
+    <form id="form-filtros" class="filtros" method="get"
+          action="{% url 'personaje_list' %}"
+          data-api="{% url 'api_personajes' %}">
         <div>
             {{ form.casa.label_tag }}
             {{ form.casa }}
@@ -16,11 +19,10 @@
             {{ form.temporada }}
         </div>
         <button type="submit">Filtrar</button>
-        {% if filtrando %}
-            <a href="{% url 'personaje_list' %}">Quitar filtros</a>
-        {% endif %}
+        <a id="quitar-filtros" href="{% url 'personaje_list' %}"{% if not filtrando %} hidden{% endif %}>Quitar filtros</a>
     </form>
 
+    <div id="resultados-personajes">
     {% if num_personajes %}
         {% if filtrando %}
             <p>Se han encontrado {{ num_personajes }} personaje{{ num_personajes|pluralize }} con estos filtros.</p>
@@ -56,5 +58,10 @@
     {% else %}
         <p>Todavía no hay personajes.</p>
     {% endif %}
+    </div>
 </section>
+{% endblock %}
+
+{% block scripts %}
+<script src="{% static 'js/personajes.js' %}"></script>
 {% endblock %}

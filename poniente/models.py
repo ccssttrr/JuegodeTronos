@@ -44,7 +44,9 @@ class Temporada(models.Model):
         self.save()
 
     def porcentaje_estrellas(temporada):
-        return int(temporada.valoracion * 20) #nota maxima es 5 para que sea sobre 100 *20
+        if temporada.valoracion is None:
+            return 0
+        return int(temporada.valoracion * 20)  #notia 5 gehinez(100 etik)
 
 
 class Personaje(models.Model):
