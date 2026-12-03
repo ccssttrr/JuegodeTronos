@@ -1,7 +1,7 @@
 from django.db.models import Count, Q
 from django.http import JsonResponse
 from django.shortcuts import get_object_or_404, redirect, render
-from django.views.decorators.http import require_POST
+
 
 from .forms import FiltroPersonajesForm, ValoracionForm
 from .models import Casa, Personaje, Temporada, Valoracion
@@ -143,12 +143,13 @@ def detalle_temporada(request, pk):
 
 # ---------------------------------------------------------------------------
 # API para jQuery (E4b - jQuery avanzado)
-# 
+# Devuelven JSON en vez de HTML. Las llama $.ajax() desde valoraciones.js
 # ---------------------------------------------------------------------------
 
-def _datos_temporada(temporada):
+def _datos_temporada(pk):
     """Media y número de valoraciones, para actualizar las estrellas en el cliente."""
-    temporada.refresh_from_db()
+    # Volvemos a leer la temporada para tener la media ya recalculada
+    temporada = get_object_or_404(Temporada, pk=pk)
     return {
         "media": temporada.valoracion,
         "porcentaje": temporada.porcentaje_estrellas(),
@@ -156,33 +157,39 @@ def _datos_temporada(temporada):
     }
 
 
-@require_POST
 def api_crear_valoracion(request, pk):
     temporada = get_object_or_404(Temporada, pk=pk)
-    form = ValoracionForm(request.POST)
-    if not form.is_valid():
-        # status 400 -> ejquery a junten da failera
+
+    if request.method == "POST":
+        form = ValoracionForm(request.POST)
+        if form.is_valid():
+            valoracion = form.save(commit=False)
+            valoracion.temporada = temporada
+            valoracion.save()
+            return JsonResponse({
+                "ok": True,
+                "valoracion": {
+                    "id": valoracion.pk,
+                    "nombre": valoracion.nombre,
+                    "nota": valoracion.nota,
+                    "comentario": valoracion.comentario,
+                    "fecha": valoracion.fecha.strftime("%d/%m/%Y"),
+                },
+                "temporada": _datos_temporada(temporada.pk),
+            })
+        # Formulario con errores: status 400 -> en jQuery salta .fail()
         return JsonResponse({"ok": False, "errores": form.errors}, status=400)
 
-    valoracion = form.save(commit=False)
-    valoracion.temporada = temporada
-    valoracion.save()
-    return JsonResponse({
-        "ok": True,
-        "valoracion": {
-            "id": valoracion.pk,
-            "nombre": valoracion.nombre,
-            "nota": valoracion.nota,
-            "comentario": valoracion.comentario,
-            "fecha": valoracion.fecha.strftime("%d/%m/%Y"),
-        },
-        "temporada": _datos_temporada(temporada),
-    })
+    # Si no es POST (por ejemplo, abrir la URL en el navegador)
+    return JsonResponse({"ok": False, "error": "Solo se admite POST"}, status=405)
 
 
-@require_POST
 def api_borrar_valoracion(request, pk):
     valoracion = get_object_or_404(Valoracion, pk=pk)
-    temporada = valoracion.temporada
-    valoracion.delete() #media berriz kalkulatzeko erabiltzen da delete
-    return JsonResponse({"ok": True, "temporada": _datos_temporada(temporada)})
+
+    if request.method == "POST":
+        temporada_pk = valoracion.temporada.pk
+        valoracion.delete()  # delete() del modelo recalcula la media
+        return JsonResponse({"ok": True, "temporada": _datos_temporada(temporada_pk)})
+
+    return JsonResponse({"ok": False, "error": "Solo se admite POST"}, status=405)

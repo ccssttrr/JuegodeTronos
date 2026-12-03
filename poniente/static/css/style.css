@@ -541,3 +541,32 @@ footer a:hover {
     font-size: 14px;
     color: #5a6b7b;
 }
+
+/* ---------- jQuery: selector de estrellas (E4b) ---------- */
+.selector-estrellas {
+    display: inline-flex;
+    gap: 0.2rem;
+    margin-bottom: 0.5rem;
+}
+
+/* .formulario delante para ganar a los estilos de los botones del formulario */
+.formulario .selector-estrellas .estrella {
+    width: auto;
+    background: none;
+    border: none;
+    padding: 0;
+    font-size: 1.8rem;
+    line-height: 1;
+    color: #bbb;
+    cursor: pointer;
+    transition: transform 0.1s;
+}
+
+.formulario .selector-estrellas .estrella.activa {
+    color: #d4a017;
+}
+
+.formulario .selector-estrellas .estrella:hover {
+    background: none;
+    transform: scale(1.15);
+}
