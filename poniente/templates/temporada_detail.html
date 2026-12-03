@@ -1,5 +1,5 @@
 {% extends "seccion.html" %}
-
+{% load static %}
 {% block title %}Temporada {{ temporada.numero }} · Juego de Tronos{% endblock %}
 
 {% block content %}
@@ -16,13 +16,10 @@
             <h1>Temporada {{ temporada.numero }}</h1>
             <p class="etiqueta">Año de emisión: {{ temporada.anio }}</p>
             <p>{{ temporada.resumen }}</p>
-            <p>
-        {% if temporada.valoracion is not None %}
-    <span class="estrellas">★★★★★<span class="estrellas-relleno" style="width: {{temporada.porcentaje_estrellas }}%">★★★★★</span></span>
-    {{ temporada.valoracion }} / 5 · {{ valoraciones|length }} valoraciones
-        {% else %}
-    Sin valorar
-        {% endif %}
+            <p id="resumen-valoracion">
+            <span class="estrellas"><span aria-hidden="true">★★★★★</span><span class="estrellas-relleno" style="width: {{ temporada.porcentaje_estrellas }}%" aria-hidden="true">★★★★★</span></span>
+            <span id="texto-media">{% if temporada.valoracion is not None %}{{ temporada.valoracion }} / 5{% else %}Sin valorar{% endif %}</span>
+            · <span id="num-valoraciones">{{ valoraciones|length }}</span> valoraciones
             </p>
         </div> 
     </div>
@@ -48,47 +45,50 @@
         <p>No hay personajes en esta temporada.</p>
     {% endif %}
 
-    <h2>Valoraciones</h2>
+        <h2>Valoraciones</h2>
 
-<form class="formulario" action="{% url 'temporada_detail' temporada.pk %}" method="post">
-    {% csrf_token %}
-    {{ form.non_field_errors }}
+    <form id="form-valoracion" class="formulario" method="post" novalidate
+          action="{% url 'temporada_detail' temporada.pk %}"
+          data-api="{% url 'api_crear_valoracion' temporada.pk %}">
+        {% csrf_token %}
+        {{ form.non_field_errors }}
 
-    {{ form.nombre.label_tag }}
-    {{ form.nombre }}
-    {{ form.nombre.errors }}
+        {{ form.nombre.label_tag }}
+        {{ form.nombre }}
+        <p class="error" data-error="nombre">{{ form.nombre.errors|striptags }}</p>
 
-    {{ form.nota.label_tag }}
-    {{ form.nota }}
-    {{ form.nota.errors }}
+        {{ form.nota.label_tag }}
+        {{ form.nota }}
+        <p class="error" data-error="nota">{{ form.nota.errors|striptags }}</p>
 
-    {{ form.comentario.label_tag }}
-    {{ form.comentario }}
-    {{ form.comentario.errors }}
+        {{ form.comentario.label_tag }}
+        {{ form.comentario }}
+        <p class="error" data-error="comentario">{{ form.comentario.errors|striptags }}</p>
 
-    <button type="submit">Valorar</button>
-</form>
+        <button type="submit">Valorar</button>
+    </form>
 
-{% if valoraciones %}
-    <ul class="opiniones">
+    <p id="aviso-valoraciones" class="aviso" hidden></p>
+
+    <ul id="lista-valoraciones" class="opiniones">
     {% for valoracion in valoraciones %}
-        <li>
+        <li data-id="{{ valoracion.pk }}">
             <strong>{{ valoracion.nombre }}</strong> · {{ valoracion.nota }} / 5
             <span class="fecha">{{ valoracion.fecha|date:"d/m/Y" }}</span>
+            <button type="button" class="borrar" data-url="{% url 'api_borrar_valoracion' valoracion.pk %}">Borrar</button>
             {% if valoracion.comentario %}
                 <p>{{ valoracion.comentario }}</p>
             {% endif %}
         </li>
     {% endfor %}
     </ul>
-{% else %}
-    <p>Todavía nadie ha valorado esta temporada. ¡Sé el primero!</p>
-{% endif %}
-
-
-
-
+    <p id="sin-valoraciones"{% if valoraciones %} hidden{% endif %}>Todavía nadie ha valorado esta temporada. ¡Sé el primero!</p>
 
     <p><a href="{% url 'temporada_list' %}">Volver a temporadas</a></p>
 </article>
+{% endblock %}
+
+{% block scripts %}
+<script src="{% static 'js/jquery.estrellas.js' %}"></script>
+<script src="{% static 'js/valoraciones.js' %}"></script>
 {% endblock %}
