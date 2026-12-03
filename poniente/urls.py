@@ -16,4 +16,5 @@ urlpatterns = [
     # API JSON para jQuery/AJAX 
     path('api/temporadas/<int:pk>/valoraciones/', views.api_crear_valoracion, name='api_crear_valoracion'),
     path('api/valoraciones/<int:pk>/borrar/', views.api_borrar_valoracion, name='api_borrar_valoracion'),
+    path('api/personajes/', views.api_personajes, name='api_personajes'),
 ]

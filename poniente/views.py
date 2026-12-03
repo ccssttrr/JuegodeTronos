@@ -193,3 +193,42 @@ def api_borrar_valoracion(request, pk):
         return JsonResponse({"ok": True, "temporada": _datos_temporada(temporada_pk)})
 
     return JsonResponse({"ok": False, "error": "Solo se admite POST"}, status=405)
+
+
+
+def api_personajes(request):
+    """Devuelve en JSON los personajes filtrados por casa y/o temporada."""
+    form = FiltroPersonajesForm(request.GET or None)
+    personajes = (
+        Personaje.objects.select_related("casa")
+        .annotate(num_temporadas=Count("temporadas", distinct=True))
+        .order_by("casa__nombre", "casa", "nombre")
+    )
+
+    if form.is_valid():
+        casa = form.cleaned_data["casa"]
+        temporada = form.cleaned_data["temporada"]
+        if casa:
+            personajes = personajes.filter(casa=casa)
+        if temporada:
+            personajes = personajes.filter(temporadas=temporada)
+
+    lista = []
+    for personaje in personajes:
+        # Igual que truncatewords:20 de la plantilla
+        palabras = personaje.descripcion.split()
+        descripcion = " ".join(palabras[:20])
+        if len(palabras) > 20:
+            descripcion += " …"
+
+        lista.append({
+            "id": personaje.pk,
+            "nombre": personaje.nombre,
+            "descripcion": descripcion,
+            "imagen": personaje.imagen.url if personaje.imagen else None,
+            "num_temporadas": personaje.num_temporadas,
+            "casa_id": personaje.casa.pk,
+            "casa_nombre": personaje.casa.nombre,
+        })
+
+    return JsonResponse({"personajes": lista})
