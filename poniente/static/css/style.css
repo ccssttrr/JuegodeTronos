@@ -570,3 +570,31 @@ footer a:hover {
     background: none;
     transform: scale(1.15);
 }
+
+/* ---------- jQuery: avisos y valoraciones (E4b) ---------- */
+.campo-error {
+    border-color: #b22222 !important;
+}
+
+.aviso {
+    padding: 0.6rem 1rem;
+    border-radius: 4px;
+    margin: 0.5rem 0;
+}
+
+.aviso.exito {
+    background: #e6f4e6;
+    color: #1e5e1e;
+}
+
+.aviso.fallo {
+    background: #fbe9e9;
+    color: #8b1a1a;
+}
+
+.opiniones .borrar {
+    margin-left: 0.5rem;
+    font-size: 0.8rem;
+    padding: 0.1rem 0.5rem;
+    cursor: pointer;
+}
