@@ -43,10 +43,10 @@ class Temporada(models.Model):
             self.valoracion = None
         self.save()
 
-        def porcentaje_estrellas(temporada):
-            if temporada.valoracion is None:
-                return 0
-            return int(temporada.valoracion * 20)  #notia 5 gehinez(100 etik)
+    def porcentaje_estrellas(temporada):
+        if temporada.valoracion is None:
+            return 0
+        return int(temporada.valoracion * 20)  #notia 5 gehinez(100 etik)
 
 
 class Personaje(models.Model):

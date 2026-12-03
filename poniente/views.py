@@ -1,8 +1,10 @@
 from django.db.models import Count, Q
-from django.shortcuts import get_object_or_404,redirect, render
+from django.http import JsonResponse
+from django.shortcuts import get_object_or_404, redirect, render
+from django.views.decorators.http import require_POST
 
 from .forms import FiltroPersonajesForm, ValoracionForm
-from .models import Casa, Personaje, Temporada
+from .models import Casa, Personaje, Temporada, Valoracion
 
 
 
@@ -136,3 +138,51 @@ def detalle_temporada(request, pk):
         "form": form,
         "valoraciones": temporada.valoraciones.all(),
     })
+    
+    
+
+# ---------------------------------------------------------------------------
+# API para jQuery (E4b - jQuery avanzado)
+# 
+# ---------------------------------------------------------------------------
+
+def _datos_temporada(temporada):
+    """Media y número de valoraciones, para actualizar las estrellas en el cliente."""
+    temporada.refresh_from_db()
+    return {
+        "media": temporada.valoracion,
+        "porcentaje": temporada.porcentaje_estrellas(),
+        "total": temporada.valoraciones.count(),
+    }
+
+
+@require_POST
+def api_crear_valoracion(request, pk):
+    temporada = get_object_or_404(Temporada, pk=pk)
+    form = ValoracionForm(request.POST)
+    if not form.is_valid():
+        # status 400 -> ejquery a junten da failera
+        return JsonResponse({"ok": False, "errores": form.errors}, status=400)
+
+    valoracion = form.save(commit=False)
+    valoracion.temporada = temporada
+    valoracion.save()
+    return JsonResponse({
+        "ok": True,
+        "valoracion": {
+            "id": valoracion.pk,
+            "nombre": valoracion.nombre,
+            "nota": valoracion.nota,
+            "comentario": valoracion.comentario,
+            "fecha": valoracion.fecha.strftime("%d/%m/%Y"),
+        },
+        "temporada": _datos_temporada(temporada),
+    })
+
+
+@require_POST
+def api_borrar_valoracion(request, pk):
+    valoracion = get_object_or_404(Valoracion, pk=pk)
+    temporada = valoracion.temporada
+    valoracion.delete() #media berriz kalkulatzeko erabiltzen da delete
+    return JsonResponse({"ok": True, "temporada": _datos_temporada(temporada)})
