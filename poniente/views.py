@@ -21,13 +21,7 @@ def lista_temporadas(request):
     return render(request, "temporada_list.html", {"temporadas": temporadas})
 
 
-def detalle_temporada(request, pk):
-    temporada = get_object_or_404(Temporada, pk=pk)
-    personajes = temporada.personajes.select_related("casa")
-    return render(request, "temporada_detail.html", {
-        "temporada": temporada,
-        "personajes": personajes,
-    })
+
 
 
 def lista_personajes(request):
@@ -129,14 +123,7 @@ def detalle_temporada(request, pk):
            
             valoracion = form.save(commit=False)
             valoracion.temporada = temporada
-            valoracion.save()
-
-         #Batasbestekoa kalkulatzeko
-            notas = [v.nota for v in temporada.valoraciones.all()]
-            temporada.valoracion = round(sum(notas) / len(notas), 1)
-            temporada.save()
-
-         
+            valoracion.save()     
             return redirect("temporada_detail", pk=temporada.pk)
     else:
         # GET: formulario vacío
