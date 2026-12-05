@@ -1,6 +1,6 @@
 from django.db.models import Count, Q
-from django.http import JsonResponse
-from django.shortcuts import get_object_or_404, redirect, render
+from django.http import HttpResponseRedirect, JsonResponse
+from django.shortcuts import get_object_or_404, render
 
 
 from .forms import FiltroPersonajesForm, ValoracionForm
@@ -109,7 +109,7 @@ def buscar(request):
 def registro(request):
     if request.method == "POST":
         # El formulario se ha enviado: volvemos a la portada
-        return redirect("index")
+        return HttpResponseRedirect("/")
     # Si es GET (se entra en la página): se muestra el formulario vacío
     return render(request, "registro.html")
 
@@ -123,10 +123,15 @@ def detalle_temporada(request, pk):
         form = ValoracionForm(request.POST)
         if form.is_valid():
            
-            valoracion = form.save(commit=False)
-            valoracion.temporada = temporada
-            valoracion.save()     
-            return redirect("temporada_detail", pk=temporada.pk)
+            # Hartu datuak
+            nombre = form.cleaned_data["nombre"]
+            nota = form.cleaned_data["nota"]
+            comentario = form.cleaned_data["comentario"]
+            # Sortu balorazioa esanez ze denboraldia den
+            Valoracion.objects.create(temporada=temporada, nombre=nombre, nota=nota, comentario=comentario)
+            # Recalculamos la nota media de la temporada
+            temporada.actualizar_media()
+            return HttpResponseRedirect(f"/temporadas/{temporada.pk}/")
     else:
         # GET: formulario vacío
         form = ValoracionForm()
@@ -166,6 +171,7 @@ def api_crear_valoracion(request, pk):
             valoracion = form.save(commit=False)
             valoracion.temporada = temporada
             valoracion.save()
+            temporada.actualizar_media() 
             return JsonResponse({
                 "ok": True,
                 "valoracion": {
@@ -188,8 +194,11 @@ def api_borrar_valoracion(request, pk):
     valoracion = get_object_or_404(Valoracion, pk=pk)
 
     if request.method == "POST":
-        temporada_pk = valoracion.temporada.pk
-        valoracion.delete()  # delete() del modelo recalcula la media
+        temporada = valoracion.temporada
+        temporada_pk = temporada.pk
+        valoracion.delete()
+        temporada.actualizar_media()
+         # delete() del modelo recalcula la media
         return JsonResponse({"ok": True, "temporada": _datos_temporada(temporada_pk)})
 
     return JsonResponse({"ok": False, "error": "Solo se admite POST"}, status=405)
