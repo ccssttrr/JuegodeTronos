@@ -598,3 +598,27 @@ footer a:hover {
     padding: 0.1rem 0.5rem;
     cursor: pointer;
 }
+
+
+
+
+.ranking {
+    margin-bottom: 24px;
+    padding: 16px;
+    background-color: #eaf2f8;
+    border-left: 4px solid #e0a800;
+    border-radius: 6px;
+}
+
+.ranking h2 {
+    margin-top: 0;
+}
+
+.ranking li {
+    margin-top: 8px;
+    font-size: 18px;
+}
+
+.ranking a {
+    font-weight: bold;
+}

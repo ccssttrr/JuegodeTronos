@@ -20,7 +20,8 @@ def lista_temporadas(request):
     # annotate calcula el número de personajes en la misma consulta
     # (en la plantilla se usa temporada.num_personajes en vez de .count)
     temporadas = Temporada.objects.annotate(num_personajes=Count("personajes"))
-    return render(request, "temporada_list.html", {"temporadas": temporadas})
+    ranking = Temporada.objects.order_by("-valoracion")[:3]
+    return render(request, "temporada_list.html", {"temporadas": temporadas, "ranking" : ranking,})
 
 
 

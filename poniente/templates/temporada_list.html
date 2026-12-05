@@ -5,6 +5,21 @@
 {% block content %}
 <section>
     <h1>Temporadas</h1>
+    
+    <div class="ranking">
+        <h2> Las mejor valoradas</h2>
+        <ol>
+        {% for temporada in ranking %}
+            {% if temporada.valoracion is not None %}
+                <li>
+                    <a href="{% url 'temporada_detail' temporada.pk %}">Temporada {{ temporada.numero }}</a>
+                    <span class="estrellas">★★★★★<span class="estrellas-relleno" style="width: {{ temporada.porcentaje_estrellas }}%">★★★★★</span></span>
+                    {{ temporada.valoracion }} / 5
+                </li>
+            {% endif %}
+        {% endfor %}
+        </ol>
+    </div>
     {% if temporadas %}
         <div class="tarjetas">
         {% for temporada in temporadas %}

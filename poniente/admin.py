@@ -21,8 +21,4 @@ class PersonajeAdmin(admin.ModelAdmin):
     search_fields = ("nombre",)
     filter_horizontal = ("temporadas",)
 
-
-@admin.register(Valoracion)
-class ValoracionAdmin(admin.ModelAdmin):
-    list_display = ("temporada", "nombre", "nota", "fecha")
-    list_filter = ("temporada",)
+admin.site.register(Valoracion)
