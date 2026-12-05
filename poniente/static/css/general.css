@@ -1,0 +1,35 @@
+
+body {
+    margin: 0;
+    font-family: Arial, Helvetica, sans-serif;
+    line-height: 1.6;
+    color: #1f2d3a;
+    background-color: #f4f8fb;
+}
+
+h1, h2, h3 {
+    font-family: Georgia, "Times New Roman", serif;
+    color: #24405e;
+}
+
+h2 {
+    padding-bottom: 5px;
+    border-bottom: 2px solid #7fb3d5;
+}
+
+a {
+    color: #2f6690;
+    text-decoration: none;
+}
+
+a:hover {
+    color: #24405e;
+    text-decoration: underline;
+}
+
+img {
+    display: block;
+    max-width: 100%;
+    height: auto;
+}
+

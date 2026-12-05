@@ -1,0 +1,53 @@
+
+main {
+    padding: 15px;
+}
+
+/* Portada de la página de inicio */
+.portada {
+    padding: 50px 20px;
+    text-align: center;
+    color: #1f2d3a;
+    background-color: #dce9f3;
+    border: 1px solid #b7d3e6;
+    border-radius: 10px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.portada h1 {
+    margin-top: 0;
+    font-size: 38px;
+    color: #24405e;
+}
+
+.boton {
+    display: inline-block;
+    margin: 5px;
+    padding: 10px 20px;
+    font-weight: bold;
+    color: #ffffff;
+    background-color: #3a5a78;
+    border-radius: 6px;
+}
+
+.boton:hover {
+    color: #ffffff;
+    background-color: #24405e;
+    text-decoration: none;
+}
+
+/* Caja blanca de las páginas de sección */
+.seccion {
+    padding: 20px;
+    background-color: #ffffff;
+    border: 1px solid #d3e0ea;
+    border-radius: 10px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+.seccion h1 {
+    margin-top: 0;
+    font-size: 32px;
+}
+
+

@@ -1,0 +1,136 @@
+
+.tarjetas {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 20px;
+}
+
+
+.pequenas {
+    grid-template-columns: 1fr 1fr;
+}
+
+.tarjeta {
+    padding: 12px;
+    background-color: #ffffff;
+    border: 1px solid #d3e0ea;
+    border-top: 4px solid #7fb3d5;
+    border-radius: 10px;
+}
+
+.tarjeta:hover {
+    border-color: #3a5a78;
+    box-shadow: 0 4px 12px #b7d3e6;
+}
+
+.tarjeta img {
+    width: 100%;
+    margin-bottom: 10px;
+    border-radius: 6px;
+}
+
+.tarjeta h2,
+.tarjeta h3 {
+    margin: 0 0 5px 0;
+    padding-bottom: 0;
+    border-bottom: none;
+}
+
+.tarjeta p {
+    margin: 5px 0;
+}
+
+/* Recuadro que sale cuando todavía no se ha subido la imagen */
+.sin-imagen {
+    display: block;
+    margin-bottom: 10px;
+    padding: 50px 10px;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 20px;
+    text-align: center;
+    color: #ffffff;
+    background-color: #3a5a78;
+    border-radius: 6px;
+}
+
+/* ---------- Ficha de detalle (imagen + texto con Flexbox) ---------- */
+.ficha {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.ficha-imagen img {
+    width: 100%;
+    border: 3px solid #7fb3d5;
+    border-radius: 10px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+.ficha-texto h1 {
+    margin-top: 0;
+}
+
+/* ---------- Etiquetas ---------- */
+.etiquetas {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.etiqueta {
+    display: inline-block;
+    margin-right: 5px;
+    padding: 3px 12px;
+    font-size: 14px;
+    color: #1f2d3a;
+    background-color: #dce9f3;
+    border: 1px solid #7fb3d5;
+    border-radius: 15px;
+}
+
+.etiqueta a {
+    color: #1f2d3a;
+}
+
+a.etiqueta:hover {
+    color: #ffffff;
+    background-color: #3a5a78;
+    border-color: #3a5a78;
+    text-decoration: none;
+}
+
+.lema {
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 18px;
+    font-style: italic;
+    color: #5a6b7a;
+}
+
+/* ---------- Tabla ---------- */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background-color: #ffffff;
+}
+
+th, td {
+    padding: 8px;
+    text-align: left;
+    border: 1px solid #d3e0ea;
+}
+
+th {
+    color: #ffffff;
+    background-color: #3a5a78;
+}
+
+tr:hover td {
+    background-color: #eaf2f8;
+}
+
+.miniatura {
+    width: 50px;
+    border-radius: 6px;
+}
+
