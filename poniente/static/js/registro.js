@@ -15,3 +15,4 @@ formulario.addEventListener("submit", function (event) {
         mensajeError.textContent = "";
     }
 });
+
