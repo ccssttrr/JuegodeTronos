@@ -54,7 +54,7 @@ $(function () {
             $("#texto-media").text("Sin valorar");
         } else {
             // Django escribe "4,3" en español: cambiamos el punto por coma
-            $("#texto-media").text(String(datos.media).replace(".", ",") + " / 5");
+            $("#texto-media").text(datos.media.toFixed(1).replace(".", ",") + " / 5");
         }
         $("#num-valoraciones").text(datos.total);
         $("#resumen-valoracion .estrellas-relleno").animate({ width: datos.porcentaje + "%" }, 400);
