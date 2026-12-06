@@ -70,12 +70,16 @@ $(function () {
         $li.append(" · " + v.nota + " / 5 ");
         $("<span>", { "class": "fecha", text: v.fecha }).appendTo($li);
         $li.append(" ");
-        $("<button>", {
-            type: "button",
-            "class": "borrar",
-            text: "Borrar",
-            "data-url": "/api/valoraciones/" + v.id + "/borrar/"
-        }).appendTo($li);
+        
+        // Solo los adimin ven el botón de borrar
+        if ($lista.data("staff") === 1) {
+            $("<button>", {
+                type: "button",
+                "class": "borrar",
+                text: "Borrar",
+                "data-url": "/api/valoraciones/" + v.id + "/borrar/"
+            }).appendTo($li);
+        }
         if (v.comentario) {
             $("<p>").text(v.comentario).appendTo($li);
         }

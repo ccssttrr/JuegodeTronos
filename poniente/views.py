@@ -194,6 +194,10 @@ def api_crear_valoracion(request, pk):
 def api_borrar_valoracion(request, pk):
     valoracion = get_object_or_404(Valoracion, pk=pk)
 
+    # Para que solo los administradores puedean eliminar los comnetariosen /admin/
+    if not request.user.is_staff:
+        return JsonResponse({"ok": False, "error": "No tienes permiso para borrar"}, status=403)
+    
     if request.method == "POST":
         temporada = valoracion.temporada
         temporada_pk = temporada.pk

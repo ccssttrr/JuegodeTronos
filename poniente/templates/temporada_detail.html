@@ -77,13 +77,15 @@
 
     <p id="aviso-valoraciones" class="aviso" hidden></p>
 
-    <ul id="lista-valoraciones" class="opiniones">
+    <ul id="lista-valoraciones" class="opiniones" data-staff="{% if user.is_staff %}1{% else %}0{% endif %}">
         {% for valoracion in valoraciones %}
         <li data-id="{{ valoracion.pk }}">
             <strong>{{ valoracion.nombre }}</strong> · {{ valoracion.nota }} / 5
             <span class="fecha">{{ valoracion.fecha|date:"d/m/Y" }}</span>
+            {%if user.is_staff %}
             <button type="button" class="borrar"
                 data-url="{% url 'api_borrar_valoracion' valoracion.pk %}">Borrar</button>
+            {%endif%}
             {% if valoracion.comentario %}
             <p>{{ valoracion.comentario }}</p>
             {% endif %}
