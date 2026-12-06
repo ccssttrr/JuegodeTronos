@@ -134,3 +134,22 @@ tr:hover td {
     border-radius: 6px;
 }
 
+
+
+.galeria {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.galeria img {
+    width: auto;
+    height: 90px;
+    border: 3px solid #d3e0ea;
+    border-radius: 6px;
+}
+
+.galeria img:hover,
+.galeria img.activa {
+    border-color: #e0a800;
+}

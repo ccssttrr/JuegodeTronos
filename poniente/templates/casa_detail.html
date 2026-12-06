@@ -1,5 +1,5 @@
 {% extends "seccion.html" %}
-
+{% load static %}
 {% block title %}Casa {{ casa.nombre }} · Juego de Tronos{% endblock %}
 
 {% block content %}
@@ -7,7 +7,7 @@
     <div class="ficha">
         <div class="ficha-imagen">
             {% if casa.imagen %}
-                <img src="{{ casa.imagen.url }}" alt="Emblema de la casa {{ casa.nombre }}">
+                    <img id="imagen-principal" src="{{ casa.imagen.url }}" alt="Emblema de la casa {{ casa.nombre }}">
             {% else %}
                 <span class="sin-imagen">Casa {{ casa.nombre }}</span>
             {% endif %}
@@ -20,7 +20,19 @@
         </div>
     </div>
 
-    <h2>Personajes de la casa</h2>
+        {% if casa.imagen %}
+    <h2>Galería</h2>
+    <div class="galeria">
+        <img class="activa" src="{{ casa.imagen.url }}" alt="Emblema de la casa {{ casa.nombre }}">
+        {% for personaje in personajes %}
+            {% if personaje.imagen %}
+                <img src="{{ personaje.imagen.url }}" alt="Imagen de {{ personaje.nombre }}">
+            {% endif %}
+        {% endfor %}
+    </div>
+    {% endif %}
+        <h2>Personajes de la casa</h2>
+
     {% if personajes %}
         <table>
             <thead>
@@ -52,4 +64,5 @@
 
     <p><a href="{% url 'casa_list' %}">Volver a casas</a></p>
 </article>
+<script src="{% static 'js/galeria.js' %}"></script>
 {% endblock %}
