@@ -31,6 +31,9 @@ class Temporada(models.Model):
     def __str__(temporada):
         return f"Temporada {temporada.numero}"
 
+    def numero_valoraciones(temporada):
+        return temporada.valoraciones.count()
+    
     def porcentaje_estrellas(temporada):
         return int(temporada.valoracion * 20) #nota maxima es 5 para que sea sobre 100 *20
 
