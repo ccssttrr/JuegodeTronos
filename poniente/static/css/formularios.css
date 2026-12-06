@@ -75,3 +75,34 @@
     color: #5a6b7b;
 }
 
+
+
+/* ---------- jQuery: mejoras generales (comun.js) ---------- */
+#volver-arriba {
+    position: fixed;
+    right: 20px;
+    bottom: 20px;
+    width: 44px;
+    height: 44px;
+    font-size: 18px;
+    color: #ffffff;
+    background-color: #24405e;
+    border: 2px solid #7fb3d5;
+    border-radius: 50%;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.3);
+    cursor: pointer;
+}
+
+#volver-arriba:hover {
+    background-color: #3a5a78;
+}
+
+nav a.actual {
+    color: #1f2d3a;
+    background-color: #7fb3d5;
+}
+
+.contador {
+    font-size: 13px;
+    color: #5a6b7b;
+}

@@ -7,6 +7,8 @@
  *    las que se añaden después de cargar la página).
  *  - Actualizar en vivo la media, las estrellas y el contador.
  *  - Efectos: fadeIn, slideUp, animate.
+ *  - Contador de caracteres del comentario.
+ *  - Los errores de un campo se quitan en cuanto el usuario lo corrige.
  */
 
 
@@ -25,6 +27,23 @@ $(function () {
 
    
     $("#id_nota").estrellas();
+
+    // Contador de caracteres debajo del comentario
+    var $comentario = $form.find("[name=comentario]");
+    var $contador = $("<small>", { "class": "contador" }).insertAfter($comentario);
+
+    function contarCaracteres() {
+        var n = $comentario.val().length;
+        $contador.text(n + " carácter" + (n === 1 ? "" : "es"));
+    }
+    $comentario.on("input", contarCaracteres);
+    contarCaracteres();
+
+    // Si un campo tenía error y el usuario lo cambia, quitamos el error
+    $form.on("input change", ".campo-error", function () {
+        $(this).removeClass("campo-error");
+        $form.find("[data-error=" + this.name + "]").text("");
+    });
 
     // ---------- funciones auxiliares ----------
 
@@ -125,6 +144,7 @@ $(function () {
             actualizarResumen(respuesta.temporada);
             $form[0].reset();
             $("#id_nota").estrellas("reset");
+            contarCaracteres();
             mostrarAviso("¡Gracias por tu valoración!", "exito");
         })
         .fail(function (xhr) {
