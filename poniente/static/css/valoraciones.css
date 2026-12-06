@@ -97,3 +97,13 @@
 .ranking a {
     font-weight: bold;
 }
+
+/* Al clickar en las estrellas, te manda al formulario despacio en vez de saltar */
+html {
+    scroll-behavior: smooth;
+}
+
+/* Que las estrellas no se subrayen como un enlace  */
+.enlace-estrellas:hover {
+    text-decoration: none;
+}
