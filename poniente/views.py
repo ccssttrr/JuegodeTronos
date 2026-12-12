@@ -3,13 +3,8 @@ from django.http import HttpResponseRedirect, JsonResponse
 from django.shortcuts import get_object_or_404, render
 
 
-<<<<<<< HEAD
-from .forms import FiltroPersonajesForm, ValoracionForm,HermanoForm
-from .models import Casa, Personaje, Temporada, Valoracion, Hermano
-=======
 from .forms import FiltroPersonajesForm, RegistroForm, ValoracionForm
 from .models import Casa, Miembro, Personaje, Temporada, Valoracion
->>>>>>> 563bdf7c7f0f87ad05b07dac69a2fb6a7c1450ba
 
 
 
@@ -114,19 +109,6 @@ def buscar(request):
 
 def registro(request):
     if request.method == "POST":
-<<<<<<< HEAD
-        
-        form = HermanoForm(request.POST)
-        if form.is_valid():
-            nombre = form.cleaned_data["nombre"]
-            edad = form.cleaned_data["edad"]
-            email = form.cleaned_data["email"]
-            Hermano.objects.create(nombre=nombre, edad=edad, email=email)
-            return HttpResponseRedirect("/registro/?ok=1")
-    else:
-        
-        form = HermanoForm()
-=======
         form = RegistroForm(request.POST)
         if form.is_valid():
             # Guardamos el nuevo miembro y volvemos a la página con un aviso
@@ -146,7 +128,6 @@ def registro(request):
         "nuevo": nuevo,
         "miembros": Miembro.objects.all(),
     })
->>>>>>> 563bdf7c7f0f87ad05b07dac69a2fb6a7c1450ba
 
    
     nuevo = None

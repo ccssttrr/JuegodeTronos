@@ -22,20 +22,6 @@
 
         <label for="nombre">Nombre</label>
         <input type="text" id="nombre" name="nombre" value="{{ form.nombre.value|default:'' }}" required>
-<<<<<<< HEAD
-        <p id="error-nombre" class="error"></p>
-        {{ form.nombre.errors }}
-
-        <label for="edad">Edad</label>
-        <input type="number" id="edad" name="edad" min="16" max="120" value="{{ form.edad.value|default:'' }}" required>
-        <p id="error-edad" class="error"></p>
-        {{ form.edad.errors }}
-
-        <label for="email">Email</label>
-        <input type="email" id="email" name="email" value="{{ form.email.value|default:'' }}" required>
-        <p id="error-email" class="error"></p>
-        {{ form.email.errors }}
-=======
         <p id="error-nombre" class="error">{{ form.nombre.errors.0 }}</p>
 
         <label for="edad">Edad</label>
@@ -45,7 +31,6 @@
         <label for="email">Email</label>
         <input type="email" id="email" name="email" value="{{ form.email.value|default:'' }}" required>
         <p id="error-email" class="error">{{ form.email.errors.0 }}</p>
->>>>>>> 563bdf7c7f0f87ad05b07dac69a2fb6a7c1450ba
 
         <button type="submit">Jurar los votos</button>
     </form>
