@@ -11,6 +11,19 @@
         <a class="boton" href="{% url 'casa_list' %}">Ver casas</a>
     </p>
 </section>
+<section>
+    <h2>Las grandes casas de Poniente</h2>
+    <div class="mosaico">
+        {% for casa in casas %}
+            <a href="{% url 'casa_detail' casa.pk %}">
+                {% if casa.imagen %}
+                    <img src="{{ casa.imagen.url }}" alt="Emblema de la casa {{ casa.nombre }}">
+                {% endif %}
+                <span>Casa {{ casa.nombre }}</span>
+            </a>
+        {% endfor %}
+    </div>
+</section>
 
 <section>
     <h2>Un personaje de cada casa</h2>

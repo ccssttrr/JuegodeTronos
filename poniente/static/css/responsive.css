@@ -64,3 +64,28 @@
     }
 }
 
+/* Mosaico de casas: 2 fotos, 3 fotos y 1 foto */
+@media only screen and (min-width: 600px) {
+    .mosaico {
+        grid-template-columns: repeat(6, 1fr);
+    }
+
+    .mosaico a:nth-child(1),
+    .mosaico a:nth-child(2) {
+        grid-column: span 3;
+    }
+
+    .mosaico a:nth-child(3),
+    .mosaico a:nth-child(4),
+    .mosaico a:nth-child(5) {
+        grid-column: span 2;
+    }
+
+    .mosaico a:nth-child(6) {
+        grid-column: span 6;
+    }
+
+    .mosaico a:nth-child(6) img {
+        height: 250px;
+    }
+}

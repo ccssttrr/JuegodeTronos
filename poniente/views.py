@@ -13,7 +13,7 @@ def index(request):
     # en vez de una consulta por cada casa.
     casas = Casa.objects.prefetch_related("personajes")
     personajes = [casa.personajes.all()[0] for casa in casas if casa.personajes.all()]
-    return render(request, "index.html", {"personajes": personajes})
+    return render(request, "index.html", {"personajes": personajes, "casas": casas[:6]})
 
 
 def lista_temporadas(request):
@@ -130,18 +130,6 @@ def registro(request):
     })
 
    
-    nuevo = None
-    if request.GET.get("ok"):
-        nuevo = Hermano.objects.first()
-
-    
-    hermanos = Hermano.objects.all()[:5]
-    return render(request, "registro.html", {
-        "form": form,
-        "nuevo": nuevo,
-        "hermanos": hermanos,
-    })
-
 
 def detalle_temporada(request, pk):
     temporada = get_object_or_404(Temporada, pk=pk)
