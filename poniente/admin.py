@@ -1,6 +1,5 @@
 from django.contrib import admin
-
-from .models import Casa, Personaje, Temporada, Valoracion
+from .models import Casa, Personaje, Temporada, Valoracion,Hermano
 
 
 @admin.register(Casa)
@@ -22,3 +21,4 @@ class PersonajeAdmin(admin.ModelAdmin):
     filter_horizontal = ("temporadas",)
 
 admin.site.register(Valoracion)
+admin.site.register(Hermano)

@@ -8,23 +8,41 @@
     <h1>Únete a la Guardia de la Noche</h1>
     <p>Rellena tus datos para jurar los votos de la Guardia.</p>
 
+    {% if nuevo %}
+        <p class="aviso exito">¡Bienvenido a la Guardia de la Noche, {{ nuevo.nombre }}!</p>
+    {% endif %}
+
     <form id="form-registro" class="formulario" action="{% url 'registro' %}" method="post" novalidate>
         {% csrf_token %}
 
         <label for="nombre">Nombre</label>
-        <input type="text" id="nombre" name="nombre" required>
+        <input type="text" id="nombre" name="nombre" value="{{ form.nombre.value|default:'' }}" required>
         <p id="error-nombre" class="error"></p>
+        {{ form.nombre.errors }}
 
         <label for="edad">Edad</label>
-        <input type="number" id="edad" name="edad" min="1" max="120" required>
+        <input type="number" id="edad" name="edad" min="16" max="120" value="{{ form.edad.value|default:'' }}" required>
         <p id="error-edad" class="error"></p>
+        {{ form.edad.errors }}
 
         <label for="email">Email</label>
-        <input type="email" id="email" name="email" required>
+        <input type="email" id="email" name="email" value="{{ form.email.value|default:'' }}" required>
         <p id="error-email" class="error"></p>
+        {{ form.email.errors }}
 
         <button type="submit">Enviar</button>
     </form>
+
+    <h2>Los últimos en jurar los votos</h2>
+    {% if hermanos %}
+        <ul class="opiniones">
+        {% for hermano in hermanos %}
+            <li><strong>{{ hermano.nombre }}</strong> · {{ hermano.edad }} años · {{ hermano.fecha|date:"d/m/Y" }}</li>
+        {% endfor %}
+        </ul>
+    {% else %}
+        <p>Todavía nadie ha jurado los votos. ¡Sé el primero!</p>
+    {% endif %}
 </section>
 {% endblock %}
 

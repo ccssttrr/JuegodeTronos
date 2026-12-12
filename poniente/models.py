@@ -90,3 +90,16 @@ class Valoracion(models.Model):
         temporada = self.temporada
         super().delete(*args, **kwargs)
         temporada.actualizar_media()
+
+
+class Hermano(models.Model):
+    nombre = models.CharField(max_length=50)
+    edad = models.IntegerField(validators=[MinValueValidator(16), MaxValueValidator(120)])
+    email = models.EmailField(unique=True)
+    fecha = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        ordering = ["-fecha"]
+
+    def __str__(self):
+        return f"{self.nombre} ({self.email})"

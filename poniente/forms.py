@@ -1,6 +1,6 @@
 from django import forms
 
-from .models import Casa, Temporada, Valoracion
+from .models import Casa, Temporada, Valoracion, Hermano
 
 
 class FiltroPersonajesForm(forms.Form):
@@ -25,3 +25,11 @@ class ValoracionForm(forms.ModelForm):
     class Meta:
         model = Valoracion
         fields = ["nombre", "nota", "comentario"]
+
+
+class HermanoForm(forms.ModelForm):
+    """Formulario de registro. Los campos salen del modelo Hermano."""
+
+    class Meta:
+        model = Hermano
+        fields = ["nombre", "edad", "email"]

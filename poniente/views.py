@@ -3,8 +3,8 @@ from django.http import HttpResponseRedirect, JsonResponse
 from django.shortcuts import get_object_or_404, render
 
 
-from .forms import FiltroPersonajesForm, ValoracionForm
-from .models import Casa, Personaje, Temporada, Valoracion
+from .forms import FiltroPersonajesForm, ValoracionForm,HermanoForm
+from .models import Casa, Personaje, Temporada, Valoracion, Hermano
 
 
 
@@ -109,11 +109,30 @@ def buscar(request):
 
 def registro(request):
     if request.method == "POST":
-        # El formulario se ha enviado: volvemos a la portada
-        return HttpResponseRedirect("/")
-    # Si es GET (se entra en la página): se muestra el formulario vacío
-    return render(request, "registro.html")
+        
+        form = HermanoForm(request.POST)
+        if form.is_valid():
+            nombre = form.cleaned_data["nombre"]
+            edad = form.cleaned_data["edad"]
+            email = form.cleaned_data["email"]
+            Hermano.objects.create(nombre=nombre, edad=edad, email=email)
+            return HttpResponseRedirect("/registro/?ok=1")
+    else:
+        
+        form = HermanoForm()
 
+   
+    nuevo = None
+    if request.GET.get("ok"):
+        nuevo = Hermano.objects.first()
+
+    
+    hermanos = Hermano.objects.all()[:5]
+    return render(request, "registro.html", {
+        "form": form,
+        "nuevo": nuevo,
+        "hermanos": hermanos,
+    })
 
 
 def detalle_temporada(request, pk):
@@ -144,8 +163,8 @@ def detalle_temporada(request, pk):
         "form": form,
         "valoraciones": temporada.valoraciones.all(),
     })
-    
-    
+
+
 
 # ---------------------------------------------------------------------------
 # API para jQuery (E4b - jQuery avanzado)
