@@ -90,3 +90,18 @@ class Valoracion(models.Model):
         temporada = self.temporada
         super().delete(*args, **kwargs)
         temporada.actualizar_media()
+
+
+class Miembro(models.Model):
+    """Persona que se ha registrado (ha jurado los votos de la Guardia de la Noche)."""
+    nombre = models.CharField(max_length=50)
+    edad = models.IntegerField(validators=[MinValueValidator(1), MaxValueValidator(120)])
+    # unique=True -> no se puede registrar dos veces el mismo email
+    email = models.EmailField(unique=True)
+    fecha = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        ordering = ["-fecha"]
+
+    def __str__(self):
+        return self.nombre

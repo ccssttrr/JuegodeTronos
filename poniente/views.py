@@ -3,8 +3,8 @@ from django.http import HttpResponseRedirect, JsonResponse
 from django.shortcuts import get_object_or_404, render
 
 
-from .forms import FiltroPersonajesForm, ValoracionForm
-from .models import Casa, Personaje, Temporada, Valoracion
+from .forms import FiltroPersonajesForm, RegistroForm, ValoracionForm
+from .models import Casa, Miembro, Personaje, Temporada, Valoracion
 
 
 
@@ -109,10 +109,25 @@ def buscar(request):
 
 def registro(request):
     if request.method == "POST":
-        # El formulario se ha enviado: volvemos a la portada
-        return HttpResponseRedirect("/")
-    # Si es GET (se entra en la página): se muestra el formulario vacío
-    return render(request, "registro.html")
+        form = RegistroForm(request.POST)
+        if form.is_valid():
+            # Guardamos el nuevo miembro y volvemos a la página con un aviso
+            miembro = form.save()
+            return HttpResponseRedirect(f"/registro/?nuevo={miembro.pk}")
+    else:
+        # GET: formulario vacío
+        form = RegistroForm()
+
+    # Si acaba de registrarse alguien, lo buscamos para darle la bienvenida
+    nuevo = None
+    if request.GET.get("nuevo", "").isdigit():
+        nuevo = Miembro.objects.filter(pk=request.GET["nuevo"]).first()
+
+    return render(request, "registro.html", {
+        "form": form,
+        "nuevo": nuevo,
+        "miembros": Miembro.objects.all(),
+    })
 
 
 

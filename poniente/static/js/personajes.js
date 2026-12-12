@@ -99,6 +99,7 @@ $(function () {
     $form.on("change", "select", filtrar);
 
     
+    // Por si se pulsa Enter dentro del formulario: no recargamos la página
     $form.on("submit", function (evento) {
         evento.preventDefault();
         filtrar();

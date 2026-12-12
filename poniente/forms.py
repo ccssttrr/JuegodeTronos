@@ -1,6 +1,6 @@
 from django import forms
 
-from .models import Casa, Temporada, Valoracion
+from .models import Casa, Miembro, Temporada, Valoracion
 
 
 class FiltroPersonajesForm(forms.Form):
@@ -25,3 +25,26 @@ class ValoracionForm(forms.ModelForm):
     class Meta:
         model = Valoracion
         fields = ["nombre", "nota", "comentario"]
+
+
+class RegistroForm(forms.ModelForm):
+    """Formulario de registro. Repite en el servidor lo que comprueba registro.js."""
+
+    class Meta:
+        model = Miembro
+        fields = ["nombre", "edad", "email"]
+        error_messages = {
+            "email": {"unique": "Ya hay un miembro registrado con este email."},
+        }
+
+    def clean_nombre(self):
+        nombre = self.cleaned_data["nombre"].strip()
+        if len(nombre) < 2:
+            raise forms.ValidationError("Escribe un nombre (mínimo 2 caracteres).")
+        return nombre
+
+    def clean_email(self):
+        email = self.cleaned_data["email"].lower()
+        if not email.endswith("@gmail.com"):
+            raise forms.ValidationError("El email tiene que terminar en @gmail.com")
+        return email

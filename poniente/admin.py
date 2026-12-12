@@ -1,6 +1,6 @@
 from django.contrib import admin
 
-from .models import Casa, Personaje, Temporada, Valoracion
+from .models import Casa, Miembro, Personaje, Temporada, Valoracion
 
 
 @admin.register(Casa)
@@ -22,3 +22,9 @@ class PersonajeAdmin(admin.ModelAdmin):
     filter_horizontal = ("temporadas",)
 
 admin.site.register(Valoracion)
+
+
+@admin.register(Miembro)
+class MiembroAdmin(admin.ModelAdmin):
+    list_display = ("nombre", "edad", "email", "fecha")
+    search_fields = ("nombre", "email")

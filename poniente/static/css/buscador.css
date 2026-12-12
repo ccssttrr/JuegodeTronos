@@ -12,8 +12,7 @@
     border-radius: 20px;
 }
 
-.buscador button,
-.filtros button {
+.buscador button {
     padding: 6px 14px;
     font-size: 14px;
     color: #ffffff;
@@ -23,8 +22,7 @@
     cursor: pointer;
 }
 
-.buscador button:hover,
-.filtros button:hover {
+.buscador button:hover {
     color: #1f2d3a;
     background-color: #7fb3d5;
 }
