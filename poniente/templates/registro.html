@@ -6,7 +6,12 @@
 {% block content %}
 <section>
     <h1>Únete a la Guardia de la Noche</h1>
-    <p>Rellena tus datos para jurar los votos de la Guardia.</p>
+
+    {% if nuevo %}
+        <p class="aviso-ok">¡Bienvenido, {{ nuevo.nombre }}! Has jurado los votos y ya formas parte de la Guardia de la Noche.</p>
+    {% else %}
+        <p>Rellena tus datos para jurar los votos de la Guardia. Tu nombre aparecerá en la lista de hermanos juramentados.</p>
+    {% endif %}
 
     {% if nuevo %}
         <p class="aviso exito">¡Bienvenido a la Guardia de la Noche, {{ nuevo.nombre }}!</p>
@@ -17,6 +22,7 @@
 
         <label for="nombre">Nombre</label>
         <input type="text" id="nombre" name="nombre" value="{{ form.nombre.value|default:'' }}" required>
+<<<<<<< HEAD
         <p id="error-nombre" class="error"></p>
         {{ form.nombre.errors }}
 
@@ -29,8 +35,19 @@
         <input type="email" id="email" name="email" value="{{ form.email.value|default:'' }}" required>
         <p id="error-email" class="error"></p>
         {{ form.email.errors }}
+=======
+        <p id="error-nombre" class="error">{{ form.nombre.errors.0 }}</p>
 
-        <button type="submit">Enviar</button>
+        <label for="edad">Edad</label>
+        <input type="number" id="edad" name="edad" min="1" max="120" value="{{ form.edad.value|default:'' }}" required>
+        <p id="error-edad" class="error">{{ form.edad.errors.0 }}</p>
+
+        <label for="email">Email</label>
+        <input type="email" id="email" name="email" value="{{ form.email.value|default:'' }}" required>
+        <p id="error-email" class="error">{{ form.email.errors.0 }}</p>
+>>>>>>> 563bdf7c7f0f87ad05b07dac69a2fb6a7c1450ba
+
+        <button type="submit">Jurar los votos</button>
     </form>
 
     <h2>Los últimos en jurar los votos</h2>
@@ -38,6 +55,23 @@
         <ul class="opiniones">
         {% for hermano in hermanos %}
             <li><strong>{{ hermano.nombre }}</strong> · {{ hermano.edad }} años · {{ hermano.fecha|date:"d/m/Y" }}</li>
+        {% endfor %}
+        </ul>
+    {% else %}
+        <p>Todavía nadie ha jurado los votos. ¡Sé el primero!</p>
+    {% endif %}
+</section>
+
+<section>
+    <h2>Hermanos juramentados</h2>
+    {% if miembros %}
+        <p>La Guardia cuenta con {{ miembros|length }} herman{{ miembros|length|pluralize:"o,os" }}.</p>
+        <ul class="opiniones">
+        {% for miembro in miembros %}
+            <li>
+                <strong>{{ miembro.nombre }}</strong> ({{ miembro.edad }} años)
+                <p class="fecha">Se unió el {{ miembro.fecha|date:"d/m/Y" }}</p>
+            </li>
         {% endfor %}
         </ul>
     {% else %}

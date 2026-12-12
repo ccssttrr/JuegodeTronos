@@ -92,9 +92,17 @@ class Valoracion(models.Model):
         temporada.actualizar_media()
 
 
+<<<<<<< HEAD
 class Hermano(models.Model):
     nombre = models.CharField(max_length=50)
     edad = models.IntegerField(validators=[MinValueValidator(16), MaxValueValidator(120)])
+=======
+class Miembro(models.Model):
+    """Persona que se ha registrado (ha jurado los votos de la Guardia de la Noche)."""
+    nombre = models.CharField(max_length=50)
+    edad = models.IntegerField(validators=[MinValueValidator(1), MaxValueValidator(120)])
+    # unique=True -> no se puede registrar dos veces el mismo email
+>>>>>>> 563bdf7c7f0f87ad05b07dac69a2fb6a7c1450ba
     email = models.EmailField(unique=True)
     fecha = models.DateTimeField(auto_now_add=True)
 
@@ -102,4 +110,8 @@ class Hermano(models.Model):
         ordering = ["-fecha"]
 
     def __str__(self):
+<<<<<<< HEAD
         return f"{self.nombre} ({self.email})"
+=======
+        return self.nombre
+>>>>>>> 563bdf7c7f0f87ad05b07dac69a2fb6a7c1450ba

@@ -36,6 +36,15 @@
     color: #b00020;
 }
 
+/* Mensaje de bienvenida al registrarse */
+.aviso-ok {
+    padding: 10px;
+    color: #1e5631;
+    background-color: #e3f4e8;
+    border-left: 4px solid #2e8b57;
+    border-radius: 6px;
+}
+
 
 /* Balorazioak
 

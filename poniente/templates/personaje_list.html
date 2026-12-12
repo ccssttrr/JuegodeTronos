@@ -18,7 +18,6 @@
             {{ form.temporada.label_tag }}
             {{ form.temporada }}
         </div>
-        <button type="submit">Filtrar</button>
         <a id="quitar-filtros" href="{% url 'personaje_list' %}"{% if not filtrando %} hidden{% endif %}>Quitar filtros</a>
     </form>
 
