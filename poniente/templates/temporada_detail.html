@@ -17,12 +17,10 @@
             <p class="etiqueta">Año de emisión: {{ temporada.anio }}</p>
             <p>{{ temporada.resumen }}</p>
             <p id="resumen-valoracion">
-                <a href="#valorar" class="enlace-estrellas" aria-label="Valorar esta temporada"
-                    title="Valorar esta temporada">
-                    <span class="estrellas"><span aria-hidden="true">★★★★★</span>
-                        <span class="estrellas-relleno" style="width: {{ temporada.porcentaje_estrellas }}%"
-                            aria-hidden="true">★★★★★
-                        </span>
+               <a href="#valorar" class="enlace-estrellas" title="Valorar esta temporada">
+                    <span class="estrellas"><span>★★★★★</span>
+                        <span class="estrellas-relleno" style="width: {{ temporada.porcentaje_estrellas }}%">★★★★★
+                    </span>
                     </span>
                 </a>
                 <span id="texto-media">{% if temporada.valoracion is not None %}{{ temporada.valoracion }} / 5 {% else%} Sin valorar{% endif %}</span>

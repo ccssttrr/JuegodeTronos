@@ -1,21 +1,17 @@
 /*
- * Mejoras generales con jQuery (se carga en todas las páginas)
- * ------------------------------------------------------------
- *  - Botón "volver arriba" que aparece al bajar por la página.
- *  - Buscador: no deja buscar si la caja está vacía.
- *  - Menú: marca el enlace de la sección en la que estamos.
+ FUNTZIO OROKORRAK JQUERYKIN(danetan aplikatzen da)
+
  */
 $(function () {
 
     // ---------- botón volver arriba ----------
 
-    // Lo creamos con jQuery y lo dejamos oculto al principio
+    
     var $arriba = $("<button>", {
         type: "button",
         id: "volver-arriba",
         text: "▲",
-        title: "Volver arriba",
-        "aria-label": "Volver arriba"
+        title: "Volver arriba"
     }).hide().appendTo("body");
 
     // Al hacer scroll: si hemos bajado más de 300px se muestra
