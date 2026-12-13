@@ -13,9 +13,7 @@
         <p>Rellena tus datos para jurar los votos de la Guardia. Tu nombre aparecerá en la lista de hermanos juramentados.</p>
     {% endif %}
 
-    {% if nuevo %}
-        <p class="aviso exito">¡Bienvenido a la Guardia de la Noche, {{ nuevo.nombre }}!</p>
-    {% endif %}
+    
 
     <form id="form-registro" class="formulario" action="{% url 'registro' %}" method="post" novalidate>
         {% csrf_token %}
@@ -35,16 +33,7 @@
         <button type="submit">Jurar los votos</button>
     </form>
 
-    <h2>Los últimos en jurar los votos</h2>
-    {% if hermanos %}
-        <ul class="opiniones">
-        {% for hermano in hermanos %}
-            <li><strong>{{ hermano.nombre }}</strong> · {{ hermano.edad }} años · {{ hermano.fecha|date:"d/m/Y" }}</li>
-        {% endfor %}
-        </ul>
-    {% else %}
-        <p>Todavía nadie ha jurado los votos. ¡Sé el primero!</p>
-    {% endif %}
+    
 </section>
 
 <section>
