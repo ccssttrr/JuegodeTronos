@@ -1,14 +1,7 @@
 /*
  * Valoraciones de una temporada con jQuery + AJAX (E4b - jQuery avanzado)
- * -----------------------------------------------------------------------
- *  - Validación del formulario antes de enviarlo.
- *  - Crear una valoración con $.ajax (POST) sin recargar la página.
- *  - Borrar valoraciones con delegación de eventos (sirve también para
- *    las que se añaden después de cargar la página).
- *  - Actualizar en vivo la media, las estrellas y el contador.
- *  - Efectos: fadeIn, slideUp, animate.
- *  - Contador de caracteres del comentario.
- *  - Los errores de un campo se quitan en cuanto el usuario lo corrige.
+Baloraziua tenporada batian jQuerikin ta AJAX ekin
+
  */
 
 
@@ -45,7 +38,6 @@ $(function () {
         $form.find("[data-error=" + this.name + "]").text("");
     });
 
-    // ---------- funciones auxiliares ----------
 
   
     function mostrarAviso(texto, tipo) {

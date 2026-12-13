@@ -1,9 +1,6 @@
 /*
- * Filtro de personajes con jQuery + AJAX (E4b - jQuery avanzado)
- * --------------------------------------------------------------
- *  - Al cambiar un desplegable se piden los personajes con $.getJSON.
- *  - Las tarjetas se vuelven a construir agrupadas por casa, sin recargar.
- *  - "Quitar filtros" limpia los desplegables sin recargar.
+ * Filtrua personajiena jQuery + AJAX 
+ 
  */
 $(function () {
 
@@ -13,10 +10,7 @@ $(function () {
     var $resultados = $("#resultados-personajes");
     var $quitar = $("#quitar-filtros");
 
-    // ---------- construir el HTML con jQuery ----------
-
-    // Una tarjeta de personaje, igual que la de la plantilla.
-    // Las URLs siguen el mismo formato que urls.py (/personajes/<id>/)
+  
     function crearTarjeta(p) {
         var url = "/personajes/" + p.id + "/";
         var $tarjeta = $("<article>", { "class": "tarjeta" });

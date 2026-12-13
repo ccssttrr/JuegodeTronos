@@ -1,10 +1,6 @@
 /*
- * Validación del formulario de registro con jQuery
- * ------------------------------------------------
- *  - Se comprueba cada campo al salir de él (blur).
- *  - Si un campo tiene error, se vuelve a comprobar mientras se escribe,
- *    así el mensaje desaparece en cuanto está bien.
- *  - Al enviar se comprueban todos; si hay alguno mal no se envía.
+ * FORMULARIO! de registro con jQuery
+
  */
 $(function () {
 

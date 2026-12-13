@@ -1,8 +1,5 @@
 /*
  * Galería de la casa con jQuery
- * -----------------------------
- * Al pulsar una miniatura, la imagen principal cambia con un fundido
- * (fadeOut + fadeIn) y la miniatura queda marcada como activa.
  */
 $(function () {
 

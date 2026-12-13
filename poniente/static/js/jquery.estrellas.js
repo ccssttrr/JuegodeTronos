@@ -1,13 +1,4 @@
-/*
- * Plugin de jQuery: $.fn.estrellas()
- * ----------------------------------
- * Convierte un <input type="number"> (nota de 1 a 5) en 5 estrellas
- * clicables. El input sigue existiendo (oculto) para que el formulario
- * envíe el valor igual que antes.
- *
- * Uso:  $("#id_nota").estrellas();          // crear las estrellas
- *       $("#id_nota").estrellas("reset");   // volver a 0 estrellas
- */
+
 (function ($) {
 
     $.fn.estrellas = function (accion) {
@@ -19,8 +10,8 @@
             });
         }
 
-        // return this.each(...) aplica el plugin a cada elemento
-        // y devuelve la selección para poder encadenar
+        // return this.each(...) DA PLUGIÑA ELEMENTU BAKOITZARI JARTZEN DOTZANA
+        
         return this.each(function () {
             var $input = $(this);
 
