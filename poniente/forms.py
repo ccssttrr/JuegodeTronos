@@ -26,6 +26,12 @@ class ValoracionForm(forms.ModelForm):
         model = Valoracion
         fields = ["nombre", "nota", "comentario"]
 
+#Servidoriak ondo balioztatu izateko ez bakarrik bezeruan(garrantxitxua!!)
+    def clean_nombre(self):
+        nombre = self.cleaned_data["nombre"].strip()
+        if len(nombre) < 2:
+            raise forms.ValidationError("Escribe un nombre (mínimo 2 caracteres).")
+        return nombre
 
 class RegistroForm(forms.ModelForm):
     """Formulario de registro. Repite en el servidor lo que comprueba registro.js."""
