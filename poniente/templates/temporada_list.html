@@ -17,7 +17,7 @@
                     title="Valorar la temporada {{ temporada.numero }}"><span class="estrellas">★★★★★<span
                             class="estrellas-relleno"
                             style="width: {{ temporada.porcentaje_estrellas }}%">★★★★★</span></span></a>
-                {{ temporada.valoracion }} / 5
+                {{ temporada.valoracion }} / 5 ({{ temporada.num_valoraciones }})
             </li>
             {% endif %}
             {% endfor %}
@@ -44,6 +44,7 @@
                     title="Valorar la temporada {{ temporada.numero }}"><span class="estrellas">★★★★★<span
                             class="estrellas-relleno"
                             style="width: {{ temporada.porcentaje_estrellas }}%">★★★★★</span></span></a>
+                ({{ temporada.num_valoraciones }})
                 {% else %}
                 <a href="{% url 'temporada_detail' temporada.pk %}#valorar">Sin valorar · ¡Valórala!</a>
                 {% endif %}
