@@ -1,0 +1,53 @@
+Grupo: IW-BI-05
+Proyecto: Juego de Tronos (Django)
+Entrega: E4a
+ 
+OPCIONES DE IMPLEMENTACION DE JAVASCRIPT
+========================================
+ 
+Opcion seleccionada: Opcion 2 - Interaccion enriquecida con AJAX.
+ 
+Ademas, el proyecto tambien cumple la Opcion 1 (eventos y efectos con jQuery en
+todas las paginas y validacion de los formularios antes de enviarlos).
+ 
+Libreria utilizada: jQuery 4.1.0, en local (poniente/static/js/jquery.min.js).
+ 
+ 
+OPCION 2: AJAX
+--------------
+1. Crear valoraciones de una temporada (CREATE) sin recargar la pagina.
+   - Pagina: /temporadas/<id>/
+   - Script: poniente/static/js/valoraciones.js
+   - Se envia el formulario con $.ajax (POST) a /api/temporadas/<id>/valoraciones/.
+   - Django valida los datos y responde en JSON (vista api_crear_valoracion).
+   - jQuery anade la valoracion a la lista y actualiza la media y las estrellas.
+   - Si hay errores, el servidor responde con codigo 400 y se muestran junto a cada campo.
+ 
+2. Borrar valoraciones (DELETE) sin recargar la pagina (solo administradores).
+   - Script: poniente/static/js/valoraciones.js
+   - Se envia con $.post a /api/valoraciones/<id>/borrar/ (vista api_borrar_valoracion).
+   - Si el usuario no es administrador, el servidor responde con codigo 403.
+ 
+3. Filtro de personajes por casa y temporada.
+   - Pagina: /personajes/
+   - Script: poniente/static/js/personajes.js
+   - Al cambiar un desplegable se piden los datos con $.getJSON a /api/personajes/
+     y se reconstruyen las tarjetas sin recargar la pagina.
+ 
+ 
+OPCION 1: EVENTOS, EFECTOS Y VALIDACION
+---------------------------------------
+- comun.js (todas las paginas): boton "volver arriba" con fadeIn/fadeOut y animate,
+  resaltado de la seccion actual del menu y buscador que no se envia vacio.
+- registro.js (/registro/): validacion de nombre, edad y email antes de enviar.
+- valoraciones.js (/temporadas/<id>/): validacion del nombre y la nota antes de enviar.
+- jquery.estrellas.js: plugin propio que convierte la nota en 5 estrellas clicables.
+- galeria.js (/casas/<id>/): cambio de la imagen principal con un fundido.
+ 
+ 
+METODOS CRUD IMPLEMENTADOS (ADEMAS DE READ)
+==========================================
+- CREATE: crear valoraciones de temporadas (formulario + AJAX) y registrar miembros
+  de la Guardia de la Noche (/registro/).
+- DELETE: borrar valoraciones desde la pagina de cada temporada (administradores).
+ 
